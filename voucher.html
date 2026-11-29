@@ -7,11 +7,20 @@
 
 <style>
 
+body{
+background:
+radial-gradient(ellipse at top, #123653 0%, transparent 60%),
+linear-gradient(180deg, #071522 0%, #0d0d0d 100%);
+background-attachment:fixed;
+color:white;
+}
+
 .grid{
 display:grid;
 grid-template-columns:repeat(3,minmax(0,1fr));
-gap:10px;
+gap:12px;
 align-items:stretch;
+padding:12px 10px 20px;
 }
 
 .navbar{
@@ -126,15 +135,15 @@ color:#111;
 }
 
 .card{
-background:#161616;
-border:2px solid #00aeff;
+background:linear-gradient(145deg,#202d3b,#111820);
+border:1px solid #00aeff;
 border-radius:12px;
 padding:7px;
 margin-bottom:0;
 transition:0.3s;
 box-shadow:
-0 0 5px #00aeff,
-0 0 10px #00aeff44;
+0 0 5px #00aeff55,
+0 0 12px #00aeff22;
 overflow:hidden;
 display:flex;
 flex-direction:column;
@@ -169,7 +178,7 @@ justify-content:center;
 }
 
 .card button{
-background:#00aeff;
+background:linear-gradient(135deg,#00aeff,#0066cc);
 color:white;
 border:none;
 padding:7px;
@@ -178,14 +187,20 @@ font-size:12px;
 font-weight:bold;
 width:100%;
 cursor:pointer;
+box-shadow:0 0 8px #00aeff55;
+transition:0.3s;
 }
 
 .card button:hover{
-background:#0090d4;
-
+background:linear-gradient(135deg,#0090d4,#004f99);
 box-shadow:
-0 0 10px #00aeff,
-0 0 20px #00aeff;
+0 0 12px #00aeff,
+0 0 22px #00aeff;
+transform:scale(1.03);
+}
+
+.card button:active{
+transform:scale(0.96);
 }
 
 </style>
