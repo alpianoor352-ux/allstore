@@ -6,27 +6,61 @@
 <title>Top Up Pulsa - ALL STORE</title>
 
 <style>
+body{
+background-color:#071522;
+background-image:
+radial-gradient(ellipse at top, #123653 0%, transparent 60%),
+repeating-linear-gradient(
+135deg,
+transparent 0px,
+transparent 34px,
+rgba(0,174,255,0.045) 35px,
+transparent 36px,
+transparent 70px
+),
+linear-gradient(180deg,#071522 0%,#0d0d0d 100%);
+background-attachment:fixed;
+color:white;
+}
+
 .grid{
 display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:15px;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:12px;
+align-items:stretch;
+padding:12px 10px 20px;
 }
 
 .navbar{
-background:#111;
+background:linear-gradient(180deg,#101b29,#0b1420);
 padding:15px;
-border-bottom:2px solid #00aeff;
+border-bottom:1px solid #087fba;
 text-align:center;
 position:sticky;
 top:0;
 z-index:1000;
-box-shadow:0 0 10px #00aeff44;
+box-shadow:0 2px 8px #00000055;
+}
+
+.brand-logo{
+display:flex;
+justify-content:center;
+align-items:center;
+margin-bottom:5px;
+}
+
+.brand-logo img{
+width:55px;
+height:55px;
+object-fit:contain;
 }
 
 .navbar h1{
 color:#00aeff;
 margin:0;
 font-size:28px;
+letter-spacing:2px;
+text-shadow:0 0 5px #008cff55;
 }
 
 .navmenu{
@@ -42,8 +76,11 @@ color:white;
 text-decoration:none;
 font-size:14px;
 padding:8px 12px;
-border-radius:8px;
-background:#161616;
+border-radius:10px;
+background:linear-gradient(145deg,#172535,#101820);
+border:1px solid #087fba;
+box-shadow:0 2px 6px #00000055;
+transition:0.2s;
 }
 
 .search-box{
@@ -57,9 +94,11 @@ width:80%;
 max-width:300px;
 padding:12px;
 border-radius:10px;
-background:#161616;
+background:linear-gradient(145deg,#172535,#101820);
 color:white;
-border:1px solid #00aeff;
+border:1px solid #087fba;
+box-shadow:0 2px 6px #00000055;
+outline:none;
 }
 
 .light-mode{
@@ -110,6 +149,101 @@ border:1px solid #00aeff;
 
 .light-mode button{
 background:#00aeff;
+color:#fff;
+}
+
+.light-mode .footer{
+background:#ffffff;
+border-top:2px solid #00aeff;
+}
+
+.light-mode .footer p,
+.light-mode .footer .copy{
+color:#111;
+}
+
+.card{
+background:linear-gradient(145deg,#202d3b,#111820);
+border:1px solid #00aeff;
+border-radius:12px;
+padding:7px;
+margin-bottom:0;
+transition:0.3s;
+box-shadow:
+0 0 5px #00aeff55,
+0 0 12px #00aeff22;
+overflow:hidden;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+}
+
+.card:hover{
+transform:scale(1.03);
+
+box-shadow:
+0 0 10px #00aeff,
+0 0 20px #00aeff;
+}
+
+.card img{
+width:100%;
+height:85px;
+object-fit:contain;
+display:block;
+border-radius:10px;
+}
+
+.card h2{
+font-size:12px;
+color:#00aeff;
+margin:6px 0;
+text-align:center;
+min-height:30px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.card button{
+background:linear-gradient(135deg,#00aeff,#0066cc);
+color:white;
+border:none;
+padding:7px;
+border-radius:8px;
+font-size:12px;
+font-weight:bold;
+width:100%;
+cursor:pointer;
+box-shadow:0 0 8px #00aeff55;
+transition:0.3s;
+}
+
+.card button:hover{
+background:linear-gradient(135deg,#0090d4,#004f99);
+box-shadow:
+0 0 12px #00aeff,
+0 0 22px #00aeff;
+transform:scale(1.03);
+}
+
+.card button:active{
+transform:scale(0.96);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<div class="brand-logo">
+  <img src="https://i.ibb.co.com/JWGpk2CC/file-00000000927882119e86254cdf0098d4-removebg-preview.png" alt="Logo ALL STORE">
+</div>
+
+<h1>ALL STORE</h1>
 
 <div class="navmenu">
 <a href="index.html">Home</a>
