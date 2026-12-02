@@ -436,10 +436,10 @@ async function pesanSekarang() {
         "Authorization": "Bearer " + token
       },
       body: JSON.stringify({
-        buyer_sku_code: sku,
-        customer_no: uid + server,
-        client_request_id: requestId
-      })
+  buyer_sku_code: sku,
+  customer_no: uid,
+  client_request_id: requestId
+})
     });
 
     const hasil = await response.json();
