@@ -549,6 +549,7 @@ kartu.append(nama, gambar, detail);
 
 kartu.addEventListener("click", () => pilihKartuProduk(item.sku));
 gridProduk.appendChild(kartu);
+    });
   } catch (error) {
     console.error("Gagal memuat produk game:", error);
     produk.innerHTML = '<option value="">Produk gagal dimuat — muat ulang halaman</option>';
