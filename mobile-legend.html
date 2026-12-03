@@ -590,8 +590,9 @@ function buatUUID() {
 async function pesanSekarang() {
   const token = sessionStorage.getItem("allstore_token");
   const uid = document.getElementById("uid").value.trim();
-  const server = "";
-  const sku = produk.value;
+const zoneId = document.getElementById("zoneId").value.trim();
+const customerNo = uid + zoneId;
+const sku = produk.value;
 
   if (!token) {
     alert("Silakan login terlebih dahulu.");
@@ -602,6 +603,11 @@ async function pesanSekarang() {
   if (!uid || !/^\d+$/.test(uid)) {
     alert("Masukkan User ID yang benar.");
     return;
+  }
+
+  if (!zoneId || !/^\d+$/.test(zoneId)) {
+  alert("Masukkan Zone ID yang benar.");
+  return;
   }
 
   if (!sku) {
@@ -624,7 +630,7 @@ async function pesanSekarang() {
       },
       body: JSON.stringify({
   buyer_sku_code: sku,
-  customer_no: uid,
+  customer_no: customerNo,
   client_request_id: requestId
 })
     });
