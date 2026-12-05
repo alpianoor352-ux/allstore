@@ -7,7 +7,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Blooad Strike - ALL STORE</title>
+<title>Blood Strike - ALL STORE</title>
 
 <style>
 
@@ -390,8 +390,8 @@ body.light-mode .kartu-produk .pilih-hint {
 <div class="card">
 
 <div class="judul">
-  <img src="https://i.ibb.co.com/vCfP06DL/1789329194161.jpg" alt="Bload Strike">
-  <span>Blooad Strike</span>
+  <img src="https://i.ibb.co.com/vCfP06DL/1789329194161.jpg" alt="Blood Strike">
+  <span>Blood Strike</span>
 </div>
 
 <label>🆔 User ID</label>
@@ -401,7 +401,7 @@ body.light-mode .kartu-produk .pilih-hint {
   <label>💎 Pilih Nominal Top Up</label>
   <span id="statusProduk">Memuat produk...</span>
 </div>
-<div id="gridProduk" class="grid-produk" aria-label="Pilihan nominal Blooad Strike">
+<div id="gridProduk" class="grid-produk" aria-label="Pilihan nominal Blood Strike">
   <div class="kosong-produk">Memuat pilihan nominal...</div>
 </div>
 <select id="produk" aria-hidden="true" tabindex="-1">
@@ -487,7 +487,7 @@ function formatRupiah(angka) {
   }
 
   async function muatProduk() {
-  produk.innerHTML = '<option value="">Memuat produk Blooad Strike...</option>';
+  produk.innerHTML = '<option value="">Memuat produk Blood Strike...</option>';
   gridProduk.innerHTML = '<div class="kosong-produk">Memuat pilihan nominal...</div>';
   statusProduk.textContent = "Memuat produk...";
   try {
@@ -497,7 +497,7 @@ function formatRupiah(angka) {
     if (!hasil.success || !Array.isArray(hasil.data)) throw new Error("Format data produk tidak sesuai");
 
     daftarProduk = hasil.data
-      .filter(item => String(item.brand || "").toUpperCase().includes("BLOOAD STRIKE"))
+      .filter(item => String(item.brand || "").toUpperCase().includes("BLOOD STRIKE"))
       .filter(item => !/cek username|check username/i.test(String(item.product_name || "")))
       .map(item => ({
         nama: item.product_name,
@@ -512,8 +512,8 @@ function formatRupiah(angka) {
     produk.innerHTML = '<option value="">-- Pilih Produk --</option>';
     gridProduk.innerHTML = "";
     if (daftarProduk.length === 0) {
-      produk.innerHTML = '<option value="">Produk Blooad Strike belum tersedia</option>';
-      gridProduk.innerHTML = '<div class="kosong-produk">Produk Blooad Stikre belum tersedia. Coba lagi nanti.</div>';
+      produk.innerHTML = '<option value="">Produk Blood Strike belum tersedia</option>';
+      gridProduk.innerHTML = '<div class="kosong-produk">Produk Blood Stikre belum tersedia. Coba lagi nanti.</div>';
       statusProduk.textContent = "0 produk";
       return;
   }
@@ -539,7 +539,7 @@ nama.textContent = item.nama;
 const gambar = document.createElement("img");
 gambar.className = "gambar-diamond";
 gambar.src = "https://i.ibb.co.com/Lz73Gppv/9897c78613f62c32d219e3eedb938dd3.png";
-gambar.alt = "Blooad Strike";
+gambar.alt = "Blood Strike";
 
 // Bagian harga
 const detail = document.createElement("span");
@@ -564,7 +564,7 @@ gridProduk.appendChild(kartu);
     produk.innerHTML = '<option value="">Produk gagal dimuat — muat ulang halaman</option>';
     gridProduk.innerHTML = '<div class="kosong-produk">Produk gagal dimuat. Periksa koneksi lalu muat ulang halaman.</div>';
     statusProduk.textContent = "Gagal dimuat";
-    alert("Produk Blooad Stiker gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.");
+    alert("Produk Blood Stiker gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.");
   }
   }
 
