@@ -7,7 +7,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Magic Chess - ALL STORE</title>
+<title>Megic Chess - ALL STORE</title>
 
 <style>
 
@@ -213,6 +213,166 @@ border-radius:10px;
 .kosong-produk{grid-column:1/-1;padding:18px 12px;border:1px dashed #514566;border-radius:12px;color:#c8c1d7;text-align:center;font-size:14px}
 @media(max-width:360px){.grid-produk{gap:8px}.kartu-produk{padding:12px 8px}.kartu-produk .nama-produk{font-size:13px}.kartu-produk .harga-produk{font-size:15px}}
 
+ /* Penyesuaian tema terang dan gelap */
+body {
+  background: #080d18;
+  color: #ffffff;
+  transition: background .3s, color .3s;
+}
+
+.navbar {
+  background: #111c30;
+}
+
+.card {
+  background: #111c30;
+}
+
+input, select {
+  background: #17243a;
+  color: #ffffff;
+  border-color: #334155;
+}
+
+#hargaTotal,
+.ringkasan,
+#walletInfo {
+  background: #080d18 !important;
+  color: #ffffff;
+}
+
+.kartu-produk {
+  min-height: 245px;
+  padding: 16px 12px;
+  gap: 8px;
+  text-align: center;
+  background: #17243a;
+  border: 2px solid rgba(0,174,255,.35);
+  border-radius: 15px;
+}
+
+.kartu-produk .nama-produk {
+  font-size: 18px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gambar-diamond {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 85px;
+  font-size: 55px;
+}
+
+.detail-produk {
+  width: calc(100% + 24px);
+  margin: auto -12px -16px;
+  padding: 12px 6px;
+  background: rgba(0,174,255,.08);
+  border-radius: 0 0 12px 12px;
+}
+
+.kartu-produk .harga-produk {
+  display: block;
+  color: #00aeff;
+  font-size: 21px;
+  margin-top: 3px;
+}
+
+.kartu-produk .pilih-hint {
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.kartu-produk.terpilih {
+  border-color: #00aeff;
+  background: #102b42;
+}
+
+/* Mode terang mengikuti index.html */
+body.light-mode {
+  background: #f1f5f9;
+  color: #172033;
+}
+
+body.light-mode .navbar,
+body.light-mode .card {
+  background: #ffffff;
+}
+
+body.light-mode .logo,
+body.light-mode .judul {
+  color: #00aeff;
+}
+
+body.light-mode input,
+body.light-mode select {
+  background: #ffffff;
+  color: #172033;
+  border-color: #cbd5e1;
+}
+
+body.light-mode #hargaTotal,
+body.light-mode .ringkasan,
+body.light-mode #walletInfo {
+  background: #f8fafc !important;
+  color: #172033;
+}
+
+body.light-mode .kartu-produk {
+  background: #ffffff;
+  color: #172033;
+  border-color: #d8e5ef;
+}
+
+body.light-mode .detail-produk {
+  background: #f1f5ff;
+}
+
+body.light-mode .kartu-produk.terpilih {
+  background: #e0f2fe;
+  border-color: #00aeff;
+}
+
+body.light-mode .kartu-produk .pilih-hint {
+  color: #64748b;
+}
+
+@media(max-width:360px) {
+  .kartu-produk {
+    min-height: 220px;
+    padding: 12px 8px;
+  }
+
+  .detail-produk {
+    width: calc(100% + 16px);
+    margin: auto -8px -12px;
+  }
+
+  .gambar-diamond {
+    font-size: 45px;
+  }
+
+  .kartu-produk .nama-produk {
+    font-size: 15px;
+  }
+
+  .kartu-produk .harga-produk {
+    font-size: 18px;
+  }
+
+  .gambar-diamond {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+}
+  
 </style>
 
 </head>
@@ -230,16 +390,21 @@ border-radius:10px;
 <div class="card">
 
 <div class="judul">
-  <img src="https://i.ibb.co.com/pvcBN6KX/1782832438275.jpg" alt="Magic Chass">
+  <img src="https://i.ibb.co.com/spzvrrVY/1782832595297.jpg" alt="Magic Chess">
   <span>Magic Chess</span>
 </div>
 
 <label>🆔 User ID</label>
 <input type="text" id="uid" placeholder="Masukkan User ID">
 
-<label>🌍 Server (Opsional)</label>
-<input type="text" id="server" placeholder="Masukkan Server">
-
+<label>🌍 Zone ID</label>
+<input
+  type="text"
+  id="zoneId"
+  placeholder="Masukkan Zone ID"
+  inputmode="numeric"
+>
+  
   <div class="katalog-label">
   <label>💎 Pilih Nominal Top Up</label>
   <span id="statusProduk">Memuat produk...</span>
@@ -280,7 +445,7 @@ border-radius:10px;
 <span class="close" onclick="tutupPeringatan()">&times;</span>
 
 <b>⚠️ PERHATIAN!</b><br><br>
-  • Pastikan User ID sudah benar.<br>
+  • Pastikan User ID dan Zone ID sudah benar.<br>
 • Pastikan saldo Wallet mencukupi.<br>
 • Jika transaksi gagal dan memenuhi ketentuan refund, saldo akan dikembalikan.
 
@@ -291,6 +456,11 @@ border-radius:10px;
 </div>
 
 <script>
+
+// Mengikuti tema yang dipilih di halaman index
+if (localStorage.getItem("theme") === "light") {
+  document.body.classList.add("light-mode");
+}
 
   const URL_API_GAME = "https://api.allstoreid.my.id/digiflazz/game-products";
 const produk = document.getElementById("produk");
@@ -325,7 +495,7 @@ function formatRupiah(angka) {
   }
 
   async function muatProduk() {
-  produk.innerHTML = '<option value="">Memuat produk Magic Chess...</option>';
+  produk.innerHTML = '<option value="">Memuat produk Megic Chess...</option>';
   gridProduk.innerHTML = '<div class="kosong-produk">Memuat pilihan nominal...</div>';
   statusProduk.textContent = "Memuat produk...";
   try {
@@ -335,7 +505,7 @@ function formatRupiah(angka) {
     if (!hasil.success || !Array.isArray(hasil.data)) throw new Error("Format data produk tidak sesuai");
 
     daftarProduk = hasil.data
-      .filter(item => String(item.brand || "").toUpperCase().includes("MAGIC CHESS"))
+      .filter(item => String(item.brand || "").toUpperCase().includes("MEGIC CHESS"))
       .filter(item => !/cek username|check username/i.test(String(item.product_name || "")))
       .map(item => ({
         nama: item.product_name,
@@ -343,14 +513,15 @@ function formatRupiah(angka) {
         hargaModal: Number(item.price),
         harga: hitungHargaJual(Number(item.price))
       }))
-      .filter(item => item.nama && item.sku && Number.isFinite(item.hargaModal) && item.hargaModal > 0);
+        .filter(item => item.nama && item.sku && Number.isFinite(item.hargaModal) && item.hargaModal > 0)
+.sort((a, b) => a.harga - b.harga);
 
     produkBySku = new Map(daftarProduk.map(item => [item.sku, item]));
     produk.innerHTML = '<option value="">-- Pilih Produk --</option>';
     gridProduk.innerHTML = "";
     if (daftarProduk.length === 0) {
       produk.innerHTML = '<option value="">Produk Magic Chess belum tersedia</option>';
-      gridProduk.innerHTML = '<div class="kosong-produk">Produk Magic Chass belum tersedia. Coba lagi nanti.</div>';
+      gridProduk.innerHTML = '<div class="kosong-produk">Produk Megic Chess belum tersedia. Coba lagi nanti.</div>';
       statusProduk.textContent = "0 produk";
       return;
   }
@@ -363,32 +534,45 @@ function formatRupiah(angka) {
       produk.appendChild(option);
 
       const kartu = document.createElement("button");
-      kartu.type = "button";
-      kartu.className = "kartu-produk";
-      kartu.dataset.sku = item.sku;
-      kartu.setAttribute("aria-pressed", "false");
+kartu.type = "button";
+kartu.className = "kartu-produk";
+kartu.dataset.sku = item.sku;
+kartu.setAttribute("aria-pressed", "false");
 
-      const nama = document.createElement("span");
-      nama.className = "nama-produk";
-      nama.textContent = item.nama;
-      const detail = document.createElement("span");
-      const harga = document.createElement("span");
-      harga.className = "harga-produk";
-      harga.textContent = "Rp" + formatRupiah(item.harga);
-      const hint = document.createElement("span");
-      hint.className = "pilih-hint";
-      hint.textContent = "Ketuk untuk memilih";
-      detail.append(harga, hint);
-      kartu.append(nama, detail);
-      kartu.addEventListener("click", () => pilihKartuProduk(item.sku));
-      gridProduk.appendChild(kartu);
+const nama = document.createElement("span");
+nama.className = "nama-produk";
+nama.textContent = item.nama;
+
+// Gambar diamond di tengah kartu
+const gambar = document.createElement("img");
+gambar.className = "gambar-diamond";
+gambar.src = "https://i.ibb.co.com/LXRqmh3D/1759843970845-66bd750d-7c1f-4432-adf1-b10399d815f9.png";
+gambar.alt = "Diamond Megic Chess";
+
+// Bagian harga
+const detail = document.createElement("span");
+detail.className = "detail-produk";
+
+const harga = document.createElement("span");
+harga.className = "harga-produk";
+harga.textContent = "Rp" + formatRupiah(item.harga);
+
+const hint = document.createElement("span");
+hint.className = "pilih-hint";
+hint.textContent = "Ketuk untuk memilih";
+
+detail.append(harga, hint);
+kartu.append(nama, gambar, detail);
+
+kartu.addEventListener("click", () => pilihKartuProduk(item.sku));
+gridProduk.appendChild(kartu);
     });
   } catch (error) {
     console.error("Gagal memuat produk game:", error);
     produk.innerHTML = '<option value="">Produk gagal dimuat — muat ulang halaman</option>';
     gridProduk.innerHTML = '<div class="kosong-produk">Produk gagal dimuat. Periksa koneksi lalu muat ulang halaman.</div>';
     statusProduk.textContent = "Gagal dimuat";
-    alert("Produk Magic Chess gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.");
+    alert("Produk Megic Chess gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.");
   }
   }
 
@@ -406,8 +590,9 @@ function buatUUID() {
 async function pesanSekarang() {
   const token = sessionStorage.getItem("allstore_token");
   const uid = document.getElementById("uid").value.trim();
-  const server = document.getElementById("server").value.trim();
-  const sku = produk.value;
+const zoneId = document.getElementById("zoneId").value.trim();
+const customerNo = uid + zoneId;
+const sku = produk.value;
 
   if (!token) {
     alert("Silakan login terlebih dahulu.");
@@ -418,6 +603,11 @@ async function pesanSekarang() {
   if (!uid || !/^\d+$/.test(uid)) {
     alert("Masukkan User ID yang benar.");
     return;
+  }
+
+  if (!zoneId || !/^\d+$/.test(zoneId)) {
+  alert("Masukkan Zone ID yang benar.");
+  return;
   }
 
   if (!sku) {
@@ -439,10 +629,10 @@ async function pesanSekarang() {
         "Authorization": "Bearer " + token
       },
       body: JSON.stringify({
-        buyer_sku_code: sku,
-        customer_no: uid + server,
-        client_request_id: requestId
-      })
+  buyer_sku_code: sku,
+  customer_no: customerNo,
+  client_request_id: requestId
+})
     });
 
     const hasil = await response.json();
@@ -584,4 +774,4 @@ muatSaldo();
 
 </body>
 
-</html>
+  </html>
