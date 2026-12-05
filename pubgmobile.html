@@ -498,6 +498,10 @@ function formatRupiah(angka) {
 
     daftarProduk = hasil.data
       .filter(item => String(item.brand || "").toUpperCase().includes("PUBG MOBILE"))
+        .filter(item =>
+    item.buyer_product_status === true &&
+    item.seller_product_status === true
+  )
       .filter(item => !/cek username|check username/i.test(String(item.product_name || "")))
       .map(item => ({
         nama: item.product_name,
@@ -582,8 +586,7 @@ function buatUUID() {
 async function pesanSekarang() {
   const token = sessionStorage.getItem("allstore_token");
   const uid = document.getElementById("uid").value.trim();
-  const server = "";
-  const sku = produk.value;
+const sku = produk.value;
 
   if (!token) {
     alert("Silakan login terlebih dahulu.");
@@ -592,7 +595,7 @@ async function pesanSekarang() {
   }
 
   if (!uid || !/^\d+$/.test(uid)) {
-    alert("Masukkan User ID yang benar.");
+    alert("Masukkan Player ID yang benar.");
     return;
   }
 
