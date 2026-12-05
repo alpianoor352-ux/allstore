@@ -7,7 +7,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Magic Chess - ALL STORE</title>
+<title>Magic Chess Go Go - ALL STORE</title>
 
 <style>
 
@@ -390,8 +390,8 @@ body.light-mode .kartu-produk .pilih-hint {
 <div class="card">
 
 <div class="judul">
-  <img src="https://i.ibb.co.com/spzvrrVY/1782832595297.jpg" alt="Magic Chess">
-  <span>Magic Chess</span>
+  <img src="https://i.ibb.co.com/pvcBN6KX/1782832438275.jpg" alt="Magic Chess Go Go">
+  <span>Magic Chess Go Go</span>
 </div>
 
 <label>🆔 User ID</label>
@@ -409,7 +409,7 @@ body.light-mode .kartu-produk .pilih-hint {
   <label>💎 Pilih Nominal Top Up</label>
   <span id="statusProduk">Memuat produk...</span>
 </div>
-<div id="gridProduk" class="grid-produk" aria-label="Pilihan nominal Magic Chess">
+<div id="gridProduk" class="grid-produk" aria-label="Pilihan nominal Magic Chess Go Go">
   <div class="kosong-produk">Memuat pilihan nominal...</div>
 </div>
 <select id="produk" aria-hidden="true" tabindex="-1">
@@ -495,7 +495,7 @@ function formatRupiah(angka) {
   }
 
   async function muatProduk() {
-  produk.innerHTML = '<option value="">Memuat produk Magic Chess...</option>';
+  produk.innerHTML = '<option value="">Memuat produk Magic Chess Go Go...</option>';
   gridProduk.innerHTML = '<div class="kosong-produk">Memuat pilihan nominal...</div>';
   statusProduk.textContent = "Memuat produk...";
   try {
@@ -520,8 +520,8 @@ function formatRupiah(angka) {
     produk.innerHTML = '<option value="">-- Pilih Produk --</option>';
     gridProduk.innerHTML = "";
     if (daftarProduk.length === 0) {
-      produk.innerHTML = '<option value="">Produk Magic Chess belum tersedia</option>';
-      gridProduk.innerHTML = '<div class="kosong-produk">Produk Magic Chess belum tersedia. Coba lagi nanti.</div>';
+      produk.innerHTML = '<option value="">Produk Magic Chess Go Go belum tersedia</option>';
+      gridProduk.innerHTML = '<div class="kosong-produk">Produk Magic Chess Go Go belum tersedia. Coba lagi nanti.</div>';
       statusProduk.textContent = "0 produk";
       return;
   }
@@ -547,7 +547,7 @@ nama.textContent = item.nama;
 const gambar = document.createElement("img");
 gambar.className = "gambar-diamond";
 gambar.src = "https://i.ibb.co.com/LXRqmh3D/1759843970845-66bd750d-7c1f-4432-adf1-b10399d815f9.png";
-gambar.alt = "Diamond Magic Chess";
+gambar.alt = "Diamond Magic Chess Go Go";
 
 // Bagian harga
 const detail = document.createElement("span");
