@@ -7,7 +7,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Megic Chess - ALL STORE</title>
+<title>Magic Chess - ALL STORE</title>
 
 <style>
 
@@ -495,7 +495,7 @@ function formatRupiah(angka) {
   }
 
   async function muatProduk() {
-  produk.innerHTML = '<option value="">Memuat produk Megic Chess...</option>';
+  produk.innerHTML = '<option value="">Memuat produk Magic Chess...</option>';
   gridProduk.innerHTML = '<div class="kosong-produk">Memuat pilihan nominal...</div>';
   statusProduk.textContent = "Memuat produk...";
   try {
@@ -505,7 +505,7 @@ function formatRupiah(angka) {
     if (!hasil.success || !Array.isArray(hasil.data)) throw new Error("Format data produk tidak sesuai");
 
     daftarProduk = hasil.data
-      .filter(item => String(item.brand || "").toUpperCase().includes("MEGIC CHESS"))
+      .filter(item => String(item.brand || "").toUpperCase().includes("MAGIC CHESS"))
       .filter(item => !/cek username|check username/i.test(String(item.product_name || "")))
       .map(item => ({
         nama: item.product_name,
@@ -521,7 +521,7 @@ function formatRupiah(angka) {
     gridProduk.innerHTML = "";
     if (daftarProduk.length === 0) {
       produk.innerHTML = '<option value="">Produk Magic Chess belum tersedia</option>';
-      gridProduk.innerHTML = '<div class="kosong-produk">Produk Megic Chess belum tersedia. Coba lagi nanti.</div>';
+      gridProduk.innerHTML = '<div class="kosong-produk">Produk Magic Chess belum tersedia. Coba lagi nanti.</div>';
       statusProduk.textContent = "0 produk";
       return;
   }
@@ -547,7 +547,7 @@ nama.textContent = item.nama;
 const gambar = document.createElement("img");
 gambar.className = "gambar-diamond";
 gambar.src = "https://i.ibb.co.com/LXRqmh3D/1759843970845-66bd750d-7c1f-4432-adf1-b10399d815f9.png";
-gambar.alt = "Diamond Megic Chess";
+gambar.alt = "Diamond Magic Chess";
 
 // Bagian harga
 const detail = document.createElement("span");
