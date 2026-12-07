@@ -630,7 +630,7 @@ if (!server) {
       },
       body: JSON.stringify({
   buyer_sku_code: sku,
-  customer_no: uid,
+  customer_no: uid + "|" + server,
   client_request_id: requestId
 })
     });
