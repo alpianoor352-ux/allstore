@@ -591,8 +591,8 @@ function buatUUID() {
 async function pesanSekarang() {
   const token = sessionStorage.getItem("allstore_token");
   const uid = document.getElementById("uid").value.trim();
-  const server = "";
-  const sku = produk.value;
+const server = document.getElementById("server").value;
+const sku = produk.value;
 
   if (!token) {
     alert("Silakan login terlebih dahulu.");
@@ -601,8 +601,13 @@ async function pesanSekarang() {
   }
 
   if (!uid || !/^\d+$/.test(uid)) {
-    alert("Masukkan User ID yang benar.");
-    return;
+  alert("Masukkan UID yang benar.");
+  return;
+}
+
+if (!server) {
+  alert("Pilih server Genshin Impact terlebih dahulu.");
+  return;
   }
 
   if (!sku) {
